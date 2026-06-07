@@ -1,0 +1,28 @@
+{
+    "model_type": "random_forest",
+    "model_name": "Diabetes Prediction Model",
+    "version": "1.0.0",
+    "created_date": "2026-06-06",
+    "threshold": {
+        "low": 0.18,
+        "medium": 0.36
+    },
+    "features": [
+        "HighBP",
+        "HighChol",
+        "CholCheck",
+        "BMI",
+        "PhysActivity",
+        "GenHlth"
+    ],
+    "feature_descriptions": {
+        "HighBP": "Tekanan darah tinggi (0=Tidak, 1=Ya)",
+        "CholCheck": "Pemeriksaan kolesterol dalam 5 tahun (0=Tidak, 1=Ya)",
+        "GenHlth": "Kesehatan umum (1=Sangat Baik s/d 5=Sangat Buruk)",
+        "PhysActivity": "Aktif berolahraga (0=Tidak, 1=Ya)",
+        "HighChol": "Kolesterol tinggi (0=Tidak, 1=Ya)",
+        "BMI": "Indeks Massa Tubuh"
+    },
+    "description": "Konfigurasi model deteksi diabetes berdasarkan 6 fitur utama",
+    "notes": "Threshold dapat disesuaikan berdasarkan performa model pada data validasi"
+}

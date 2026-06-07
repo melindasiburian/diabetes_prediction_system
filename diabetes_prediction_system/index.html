@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Dini Penyakit Diabetes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚕</span>
+                <h1>Diabetes Predictor</h1>
+            </div>
+            <p class="tagline">Deteksi Dini Risiko Diabetes Berdasarkan Gaya Hidup</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="hero-section">
+                <h2>Cek Risiko Diabetes Anda</h2>
+                <p>Isi data di bawah ini untuk mengetahui risiko diabetes Anda berdasarkan gaya hidup sehari-hari.</p>
+            </div>
+
+            <div class="form-container">
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-section">
+                        <h3>📊 Data Kesehatan Dasar</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="BMI">Indeks Massa Tubuh (BMI)</label>
+                                <input type="number" id="BMI" name="BMI" min="10" max="60" step="0.1" placeholder="Misal: 25.5" required>
+                                <span class="input-hint">Nilai normal: 18.5-24.9</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="GenHlth">Kesehatan Umum</label>
+                                <select id="GenHlth" name="GenHlth" required>
+                                    <option value="">Pilih...</option>
+                                    <option value="1">Sangat Baik</option>
+                                    <option value="2">Baik</option>
+                                    <option value="3">Cukup</option>
+                                    <option value="4">Buruk</option>
+                                    <option value="5">Sangat Buruk</option>
+                                </select>
+                                <span class="input-hint">Bagaimana kesehatan umum Anda?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>🩺 Kondisi Kesehatan</h3>
+                        <div class="form-grid">
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="HighBP" name="HighBP" value="1">
+                                    <span class="checkbox-custom"></span>
+                                    <span>Tekanan Darah Tinggi</span>
+                                </label>
+                                <span class="input-hint">Apakah Anda memiliki tekanan darah tinggi?</span>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="HighChol" name="HighChol" value="1">
+                                    <span class="checkbox-custom"></span>
+                                    <span>Kolesterol Tinggi</span>
+                                </label>
+                                <span class="input-hint">Apakah Anda memiliki kolesterol tinggi?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>🏃 Gaya Hidup</h3>
+                        <div class="form-grid">
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="PhysActivity" name="PhysActivity" value="1">
+                                    <span class="checkbox-custom"></span>
+                                    <span>Aktif Berolahraga</span>
+                                </label>
+                                <span class="input-hint">Apakah Anda rutin berolahraga?</span>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="CholCheck" name="CholCheck" value="1">
+                                    <span class="checkbox-custom"></span>
+                                    <span>Pemeriksaan Kolesterol (5 tahun terakhir)</span>
+                                </label>
+                                <span class="input-hint">Apakah Anda pernah memeriksa kolesterol dalam 5 tahun terakhir?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="predictBtn">
+                            <span class="btn-icon">🔮</span>
+                            Prediksi Risiko Diabetes
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <span class="btn-icon">🔄</span>
+                            Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <div class="result-card">
+                    <h3>📋 Hasil Prediksi</h3>
+                    <div class="result-content">
+                        <div class="risk-indicator" id="riskIndicator">
+                            <div class="risk-circle" id="riskCircle">
+                                <span class="risk-percentage" id="riskPercentage">0%</span>
+                            </div>
+                            <div class="risk-label" id="riskLabel">Menunggu...</div>
+                        </div>
+                        <div class="risk-details">
+                            <p>Tingkat Risiko: <strong id="riskLevel">-</strong></p>
+                            <p>Probabilitas: <strong id="probability">-</strong></p>
+                        </div>
+                    </div>
+                    <div class="health-tips" id="healthTips">
+                        <h4>💡 Saran Kesehatan</h4>
+                        <ul id="tipsList">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Sedang memproses prediksi...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>⚠️ <strong>Disclaimer:</strong> Hasil prediksi ini hanya sebagai alat bantu deteksi dini. Untuk diagnosis akurat, konsultasikan dengan dokter.</p>
+            <p>&copy; 2026 Diabetes Prediction System</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
